@@ -1,0 +1,47 @@
+# Core dependencies (pinned to exact working versions)
+numpy==2.0.2
+opencv-python==4.12.0.88
+Pillow==11.3.0
+scipy==1.13.1
+
+# Web framework
+Flask==3.1.1
+
+# Deep learning frameworks 
+torch==2.8.0
+torchvision==0.23.0
+
+# TensorFlow/Keras (CRITICAL: Must match exactly for model compatibility)
+tensorflow==2.20.0
+keras==3.10.0
+
+# Visualization and explainability
+matplotlib==3.9.4
+seaborn==0.13.2
+
+# Machine learning
+scikit-learn==1.6.1
+
+# Image processing
+imutils==0.5.4
+pydicom==2.4.4
+pynetdicom==2.0.2
+
+# Advanced image processing
+scikit-image==0.24.0
+
+# Grad-CAM library
+grad-cam==1.5.5
+
+# Testing
+pytest==8.4.2
+
+# Report generation
+reportlab==4.4.2
+
+# Joblib for model serialization
+joblib==1.5.2
+pdfkit==1.0.0
+
+# Additional dependencies for h5 model loading
+h5py==3.14.0

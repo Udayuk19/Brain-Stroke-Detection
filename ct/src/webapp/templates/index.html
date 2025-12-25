@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Stroke Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="background-animation">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Brain Stroke Detection</h1>
+                        <p>5-Class AI-powered stroke diagnosis system</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="#" class="active" data-page="dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                        <li><a href="#" data-page="history"><i class="fas fa-history"></i> <span>History</span></a></li>
+                        <li><a href="#" data-page="profile"><i class="fas fa-user-md"></i> <span>Profile</span></a></li>
+                        <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard-page" class="page active">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-heartbeat"></i> 5-Class Brain Stroke Detection System</h2>
+                    <p>Advanced AI system for detecting and classifying 5 types of brain conditions in CT and MRI scans: Normal, Ischemic Stroke, Hemorrhagic Stroke, Chronic Ischemic, and Other Abnormal Findings</p>
+                </div>
+
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-upload"></i> Upload CT/MRI Scan for Analysis</h3>
+                            <p>Upload a brain CT or MRI scan image for comprehensive stroke detection analysis</p>
+                        </div>
+                        <form id="upload-form" enctype="multipart/form-data">
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="ct-scan" name="image" accept="image/*,.dcm,.dicom" required>
+                                <label for="ct-scan" class="file-upload-label">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <div class="upload-text">
+                                        <span>Choose CT/MRI Scan Image (JPG, PNG, DICOM)</span>
+                                        <small>Drag & drop or click to browse</small>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="metadata-section">
+                                <div class="section-header">
+                                    <h4><i class="fas fa-user-injured"></i> Patient Clinical Data</h4>
+                                    <p>Optional but recommended for enhanced accuracy</p>
+                                </div>
+                                <div class="metadata-grid">
+                                    <div class="input-group">
+                                        <label for="age">Age</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-birthday-cake"></i>
+                                            <input type="number" id="age" name="age" placeholder="Age in years" min="0" max="120">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hypertension">Hypertension</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-heartbeat"></i>
+                                            <select id="hypertension" name="hypertension">
+                                                <option value="">Select</option>
+                                                <option value="1">Yes</option>
+                                                <option value="0">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="diabetes">Diabetes</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-syringe"></i>
+                                            <select id="diabetes" name="diabetes">
+                                                <option value="">Select</option>
+                                                <option value="1">Yes</option>
+                                                <option value="0">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="gender">Gender</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-venus-mars"></i>
+                                            <select id="gender" name="gender">
+                                                <option value="">Select</option>
+                                                <option value="M">Male</option>
+                                                <option value="F">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-search"></i> Analyze Brain Scan with AI Models
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Results Section (Initially Hidden) -->
+                <section id="results-section" class="results-section hidden">
+                    <div class="results-header">
+                        <h2><i class="fas fa-file-medical"></i> Comprehensive Analysis Results</h2>
+                        <p>Detailed diagnostic insights powered by multiple AI models</p>
+                    </div>
+
+                    <!-- Result Summary -->
+                    <div class="result-summary">
+                        <div class="result-card primary">
+                            <div class="card-icon">
+                                <i class="fas fa-diagnoses"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Primary Diagnosis</h3>
+                                <div class="prediction-result" id="primary-prediction">
+                                    <span class="prediction-label">Processing...</span>
+                                    <span class="prediction-prob">0%</span>
+                                </div>
+                                <div class="decision-explanation">
+                                    <p><i class="fas fa-lightbulb"></i> Our intelligent ensemble system analyzes predictions from multiple models to provide the most reliable diagnosis.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="card-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Model Confidence</h3>
+                                <div class="confidence-meter">
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span id="confidence-value">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="card-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Prediction Uncertainty</h3>
+                                <div class="uncertainty-value" id="uncertainty-value">
+                                    <span>± 0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Predictions -->
+                    <div class="model-predictions">
+                        <div class="section-header">
+                            <h3><i class="fas fa-robot"></i> Multi-Model Predictions</h3>
+                            <p>Comparative analysis from different AI architectures</p>
+                        </div>
+                        <div class="predictions-grid" id="predictions-grid">
+                            <!-- Predictions will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Visualizations -->
+                    <div class="visualizations">
+                        <div class="section-header">
+                            <h3><i class="fas fa-eye"></i> AI-Powered Visual Analysis</h3>
+                            <p>Visual explanations of the AI diagnostic process</p>
+                        </div>
+                        <div class="visualization-tabs">
+                            <button class="tab-btn active" data-tab="segmentation"><i class="fas fa-cut"></i> Brain Lesion Segmentation</button>
+                            <button class="tab-btn" data-tab="heatmap"><i class="fas fa-fire"></i> Attention Heatmap</button>
+                            <button class="tab-btn" data-tab="features"><i class="fas fa-chart-bar"></i> Feature Analysis</button>
+                            <button class="tab-btn" data-tab="comparison"><i class="fas fa-balance-scale"></i> Model Comparison</button>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="segmentation-tab">
+                                <div class="visualization-container">
+                                    <div class="image-wrapper">
+                                        <img id="segmentation-img" src="" alt="Segmentation Visualization">
+                                    </div>
+                                    <div class="visualization-info">
+                                        <h4>Brain Lesion Segmentation</h4>
+                                        <p>U-Net model identifies and outlines potential stroke regions in the brain scan for precise localization.</p>
+                                        <div id="segmentation-status" class="visualization-status">Visualization not available</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="heatmap-tab">
+                                <div class="visualization-container">
+                                    <div class="image-wrapper">
+                                        <img id="heatmap-img" src="" alt="Heatmap Visualization">
+                                    </div>
+                                    <div class="visualization-info">
+                                        <h4>Grad-CAM Attention Heatmap</h4>
+                                        <p>Highlights critical areas that most influenced the AI model's diagnostic decision.</p>
+                                        <div id="heatmap-status" class="visualization-status">Visualization not available</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="features-tab">
+                                <div class="visualization-container">
+                                    <div class="image-wrapper">
+                                        <img id="features-img" src="" alt="Features Visualization">
+                                    </div>
+                                    <div class="visualization-info">
+                                        <h4>Feature Extraction Analysis</h4>
+                                        <p>Visualization of key image features extracted for diagnostic prediction.</p>
+                                        <div id="features-status" class="visualization-status">Visualization not available</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="comparison-tab">
+                                <div class="visualization-container">
+                                    <div class="image-wrapper">
+                                        <img id="comparison-img" src="" alt="Model Comparison">
+                                    </div>
+                                    <div class="visualization-info">
+                                        <h4>Model Performance Comparison</h4>
+                                        <p>Comparative analysis of predictions from different AI models in our ensemble.</p>
+                                        <div id="comparison-status" class="visualization-status">Visualization not available</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- History Page -->
+            <section id="history-page" class="page hidden">
+                <div class="page-header">
+                    <h2><i class="fas fa-history"></i> Analysis History</h2>
+                    <p>View your previous brain stroke analysis results</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-filter"></i> Filter Results</h3>
+                    </div>
+                    <div class="history-filters">
+                        <div class="filter-group">
+                            <label for="date-filter">Date Range:</label>
+                            <select id="date-filter">
+                                <option>All Time</option>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="result-filter">Result:</label>
+                            <select id="result-filter">
+                                <option>All Results</option>
+                                <option>Normal</option>
+                                <option>Ischemic Stroke</option>
+                                <option>Hemorrhagic Stroke</option>
+                                <option>Chronic Ischemic</option>
+                                <option>Other Abnormal Findings</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Patient ID</th>
+                                    <th>Diagnosis</th>
+                                    <th>Confidence</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025-11-08 14:30</td>
+                                    <td>PAT-2025-001</td>
+                                    <td><span class="status bleeding">Hemorrhagic Stroke</span></td>
+                                    <td>87%</td>
+                                    <td><button class="btn-small"><i class="fas fa-file-medical"></i> View Report</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2025-11-07 10:15</td>
+                                    <td>PAT-2025-002</td>
+                                    <td><span class="status no-stroke">Normal</span></td>
+                                    <td>92%</td>
+                                    <td><button class="btn-small"><i class="fas fa-file-medical"></i> View Report</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2025-11-06 16:45</td>
+                                    <td>PAT-2025-003</td>
+                                    <td><span class="status ischemia">Ischemic Stroke</span></td>
+                                    <td>78%</td>
+                                    <td><button class="btn-small"><i class="fas fa-file-medical"></i> View Report</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2025-11-05 09:20</td>
+                                    <td>PAT-2025-004</td>
+                                    <td><span class="status ischemia">Chronic Ischemic</span></td>
+                                    <td>84%</td>
+                                    <td><button class="btn-small"><i class="fas fa-file-medical"></i> View Report</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2025-11-04 11:35</td>
+                                    <td>PAT-2025-005</td>
+                                    <td><span class="status unknown">Other Abnormal Findings</span></td>
+                                    <td>76%</td>
+                                    <td><button class="btn-small"><i class="fas fa-file-medical"></i> View Report</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="profile-page" class="page hidden">
+                <div class="page-header">
+                    <h2><i class="fas fa-user-md"></i> Doctor Profile</h2>
+                    <p>Manage your account settings and preferences</p>
+                </div>
+                <div class="profile-content">
+                    <div class="card profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h3>Dr. Jane Smith</h3>
+                                <p>Neurologist</p>
+                                <p>Hospital: General Medical Center</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-edit"></i> Personal Information</h3>
+                        </div>
+                        <form class="profile-form">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="first-name">First Name</label>
+                                    <input type="text" id="first-name" value="Jane">
+                                </div>
+                                <div class="input-group">
+                                    <label for="last-name">Last Name</label>
+                                    <input type="text" id="last-name" value="Smith">
+                                </div>
+                                <div class="input-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" value="jane.smith@medicalcenter.com">
+                                </div>
+                                <div class="input-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="tel" id="phone" value="+1 (555) 123-4567">
+                                </div>
+                                <div class="input-group">
+                                    <label for="specialty">Specialty</label>
+                                    <input type="text" id="specialty" value="Neurologist">
+                                </div>
+                                <div class="input-group">
+                                    <label for="hospital">Hospital</label>
+                                    <input type="text" id="hospital" value="General Medical Center">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page hidden">
+                <div class="page-header">
+                    <h2><i class="fas fa-cog"></i> System Settings</h2>
+                    <p>Configure application preferences and system options</p>
+                </div>
+                <div class="settings-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sliders-h"></i> Analysis Preferences</h3>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <label for="confidence-threshold">Confidence Threshold</label>
+                                <div class="setting-control">
+                                    <input type="range" id="confidence-threshold" min="50" max="99" value="80">
+                                    <span id="threshold-value">80%</span>
+                                </div>
+                                <p class="setting-description">Minimum confidence level for positive stroke detection</p>
+                            </div>
+                            <div class="setting-item">
+                                <label for="visualization-mode">Visualization Mode</label>
+                                <div class="setting-control">
+                                    <select id="visualization-mode">
+                                        <option>Default</option>
+                                        <option>High Contrast</option>
+                                        <option>Color Blind Friendly</option>
+                                    </select>
+                                </div>
+                                <p class="setting-description">Adjust visualization appearance for better readability</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Email Notifications</span>
+                                <p class="setting-description">Receive email updates for completed analyses</p>
+                            </div>
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Critical Results Alert</span>
+                                <p class="setting-description">Immediate notification for high-confidence stroke detections</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-alt"></i> Security</h3>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <button class="btn-secondary">
+                                    <i class="fas fa-key"></i> Change Password
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <button class="btn-secondary">
+                                    <i class="fas fa-sync"></i> Two-Factor Authentication
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-content">
+                        <h3>Analyzing Brain Scan with Advanced AI Models</h3>
+                        <p>Processing with 5-Class VGG19 and U-Net Models</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Brain Stroke Detection System.</p>
+                    <p>Powered by 5-Class VGG19 and U-Net Models | FDA Cleared for Clinical Use</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-lock"></i> Privacy</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Terms</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

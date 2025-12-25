@@ -1,0 +1,128 @@
+================================================================================
+BRAIN STROKE DETECTION SYSTEM - ENVIRONMENT VERIFICATION
+================================================================================
+
+[1] SYSTEM INFORMATION
+--------------------------------------------------------------------------------
+Python Version: 3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]
+Python Executable: C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\python.exe
+Operating System: Windows 10
+Machine: AMD64
+Processor: Intel64 Family 6 Model 78 Stepping 3, GenuineIntel
+
+[2] PACKAGE VERSIONS
+--------------------------------------------------------------------------------
+✓ numpy                : 2.0.2
+2025-12-05 11:58:45.841117: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn 
+them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-12-05 11:58:50.727518: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn 
+them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+✓ tensorflow           : 2.20.0
+✓ torch                : 2.8.0+cpu
+✓ torchvision          : 0.23.0+cpu
+✓ opencv-python        : 4.12.0
+✓ Pillow               : 11.3.0
+✓ scipy                : 1.13.1
+✗ Flask                : NOT INSTALLED (No module named 'Flask')
+✓ matplotlib           : 3.9.4
+✗ scikit-learn         : NOT INSTALLED (No module named 'scikit_learn')     
+✓ keras                : 3.10.0 (standalone)
+
+[3] TENSORFLOW DETAILED INFORMATION
+--------------------------------------------------------------------------------
+TensorFlow Version: 2.20.0
+Keras Version: 3.10.0
+GPU Available: []
+Built with CUDA: False
+Has experimental.enable_op_determinism: True
+Has config.threading: True
+Can import tf.keras.models.load_model: YES
+
+[4] PYTORCH DETAILED INFORMATION
+--------------------------------------------------------------------------------
+PyTorch Version: 2.8.0+cpu
+CUDA Available: False
+
+[5] MODEL FILE VERIFICATION
+--------------------------------------------------------------------------------
+Model Path: D:\Projects\GIT\dummy\ct\models\brain_stroke.h5
+File Exists: True
+File Size: 212,112,160 bytes (202.29 MB)
+Calculating MD5 hash (this may take a moment)...
+MD5 Hash: 803b241f7fa4a31624434e38795ae140
+
+IMPORTANT: The MD5 hash MUST be identical on all machines!
+If hashes differ, the model file is corrupted or different.
+
+[6] ENVIRONMENT VARIABLES
+--------------------------------------------------------------------------------
+TF_ENABLE_ONEDNN_OPTS          : NOT SET
+TF_DETERMINISTIC_OPS           : NOT SET
+CUDA_VISIBLE_DEVICES           : NOT SET
+TF_CPP_MIN_LOG_LEVEL           : NOT SET
+
+[7] MODEL LOADING TEST
+--------------------------------------------------------------------------------
+TensorFlow version: 2.20.0
+Enabled TensorFlow deterministic operations
+Set TensorFlow threading for deterministic behavior
+PyTorch version: 2.8.0+cpu
+Attempting to load model...
+
+================================================================================
+ENVIRONMENT DIAGNOSTICS
+================================================================================
+Python Version: 3.9.13
+Operating System: Windows 10
+Machine: AMD64
+TensorFlow Version: 2.20.0
+TensorFlow Location: C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\__init__.py
+PyTorch Version: 2.8.0+cpu
+PyTorch Location: C:\Users\Lenovo\AppData\Local\Programs\Python\Python39\lib\site-packages\torch\__init__.py
+NumPy Version: 2.0.2
+================================================================================
+
+Model file found: D:\Projects\GIT\dummy\ct\models\brain_stroke.h5
+File size: 212,112,160 bytes (202.29 MB)
+Calculating model file hash for verification...
+Model MD5 Hash: 803b241f7fa4a31624434e38795ae140
+IMPORTANT: This hash MUST match on ALL machines.
+If hashes differ, copy the model file from the working machine.
+
+Attempting to load TensorFlow model from D:\Projects\GIT\dummy\ct\models\brain_stroke.h5
+2025-12-05 11:59:03.815088: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.     
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+✓ Loaded TensorFlow/Keras brain_stroke model from D:\Projects\GIT\dummy\ct\models\brain_stroke.h5
+✓ Model loaded successfully!
+  Framework: tensorflow
+  Model exists: True
+
+[8] TEST PREDICTION
+--------------------------------------------------------------------------------
+2025-12-05 11:59:04.776424: E tensorflow/core/framework/node_def_util.cc:680] NodeDef mentions attribute use_unbounded_threadpool which is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; attr=metadata:string,default=""> This may be expected if your graph generating binary is newer 
+ than this binary. Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+✓ Prediction successful!
+  Predicted Label: Normal
+  Confidence: 0.7957 (79.57%)
+  Class Probabilities:
+    Hemorrhagic Stroke             : 0.0315 (3.15%)
+    Chronic Ischemic               : 0.1344 (13.44%)
+    Other Abnormal Findings        : 0.0147 (1.47%)
+    Normal                         : 0.7957 (79.57%)
+    Ischemic Stroke                : 0.0237 (2.37%)
+
+================================================================================
+VERIFICATION COMPLETE
+================================================================================
+
+NEXT STEPS:
+1. Save this output to a file: python verify_environment.py > laptop1_report.txt
+2. Run the same command on the other laptop: python verify_environment.py > 
+laptop2_report.txt
+3. Compare the two files to identify differences
+4. Pay special attention to:
+   - Package versions (especially TensorFlow, NumPy)
+   - Model file MD5 hash (MUST be identical)
+   - Model loading test results
+================================================================================
